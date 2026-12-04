@@ -163,7 +163,7 @@ hr {
   background-image: radial-gradient(circle, rgba(var(--accent-rgb), 0.95) 2.1px, transparent 2.8px);
   background-size: 28px 28px;
   background-position: 0 0;
-  background-attachment: fixed;
+  background-attachment: scroll; /* positioned by DotField.astro to line up with the canvas grid */
   -webkit-mask-image: radial-gradient(ellipse 34% 62% at 62% 50%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 34% 62% at 62% 50%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
 }
