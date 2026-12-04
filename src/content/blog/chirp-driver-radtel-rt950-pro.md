@@ -14,7 +14,7 @@ Yes, I'm one of them. Apparently spending my career on render farms, shaders and
 
 A modern handheld radio holds hundreds of memory channels: frequencies, offsets, tones, names. You can punch them in one button at a time, the way you'd type a novel on a TV remote. Or you can plug the radio into a computer.
 
-Every manufacturer ships its own programming software, called CPS (Customer Programming Software). It works, but each one only speaks to its own radios. Your carefully built list of local repeaters lives on one island, and your other radios live on other islands.
+Every manufacturer ships its own programming software, known as **CPS**, which stands for **Customer Programming Software**. (Some manufacturers call it Computer Programming Software; either way, it's the program that lets you edit the radio's channels and settings from your computer instead of its tiny keypad.) It works, but each one only speaks to its own radios. Your carefully built list of local repeaters lives on one island, and your other radios live on other islands.
 
 That's where **CHIRP** comes in. It's a free, open-source program that reads and writes memory channels for a huge list of radios. The magic trick is copy and paste: open your old radio's channels, open your new radio, copy, paste, done. No retyping. For hams it's the closest thing to a universal remote.
 
