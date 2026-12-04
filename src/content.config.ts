@@ -15,6 +15,9 @@ const blog = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
 			tags: z.array(z.string()).default([]),
+			// Optional links to this article's announcement posts; shown as "Discuss this on X · LinkedIn".
+			xPost: z.string().url().optional(),
+			linkedinPost: z.string().url().optional(),
 		}),
 });
 
