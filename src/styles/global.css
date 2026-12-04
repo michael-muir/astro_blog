@@ -1,0 +1,150 @@
+/* Base styles, adapted from Bear Blog's default CSS (MIT). */
+
+:root {
+	color-scheme: dark;
+	--bg: #0b0b0d;
+	--panel: #131316;
+	--panel-hi: #1a1a1f;
+	--line: #26262b;
+	--navy: #0b0b0d;
+	--accent-rgb: 95, 212, 139;
+	--accent: rgb(var(--accent-rgb));
+	--accent-dark: color-mix(in srgb, var(--accent) 65%, white);
+	--black: 240, 240, 242;
+	--gray: 140, 140, 150;
+	--gray-light: 38, 38, 43;
+	--gray-dark: 205, 205, 212;
+	--mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+	--box-shadow: 0 0 0 1px var(--line), 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+body {
+	font-family: var(--font-atkinson);
+	margin: 0;
+	background: var(--bg);
+	overflow-wrap: break-word;
+	color: rgb(var(--gray-dark));
+	font-size: 20px;
+	line-height: 1.7;
+}
+main {
+	width: 720px;
+	max-width: calc(100% - 2em);
+	margin: auto;
+	padding: 3em 1em;
+}
+h1, h2, h3, h4, h5, h6 {
+	margin: 0 0 0.5rem 0;
+	color: rgb(var(--black));
+	line-height: 1.2;
+}
+h1 { font-size: 2.8em; }
+h2 { font-size: 1.8em; }
+h3 { font-size: 1.4em; }
+h4 { font-size: 1.2em; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+p { margin: 0 0 1em; }
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+::selection {
+	background: rgba(var(--accent-rgb), 0.3);
+}
+code {
+	font-family: var(--mono);
+	color: var(--accent-dark);
+	padding: 2px 5px;
+	background-color: rgb(var(--gray-light));
+	border-radius: 4px;
+	font-size: 0.85em;
+}
+pre {
+	padding: 1.5em;
+	border-radius: 8px;
+	overflow-x: auto;
+}
+pre > code { all: unset; }
+hr {
+	border: none;
+	border-top: 1px solid rgb(var(--gray-light));
+}
+
+/* Post body */
+.prose h2 {
+	margin-top: 2em;
+	padding-top: 0.5em;
+	position: relative;
+}
+.prose h2::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 48px;
+	height: 4px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.15));
+}
+.prose p { margin-bottom: 1.4em; }
+.prose blockquote {
+	margin: 2em 0;
+	padding: 1.25em 1.5em;
+	background: var(--panel);
+	border-left: 3px solid var(--accent);
+	border-radius: 0 10px 10px 0;
+	font-size: 1.15em;
+	font-style: italic;
+	color: rgb(var(--black));
+}
+.prose blockquote p { margin: 0; }
+.prose blockquote p + p {
+	margin-top: 0.5em;
+	font-size: 0.75em;
+	font-style: normal;
+	color: rgb(var(--gray));
+}
+.prose img {
+	display: block;
+	margin: 2em auto;
+	box-shadow: var(--box-shadow);
+}
+
+/* Tag pills */
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.tags li {
+	font-size: 0.65em;
+	padding: 0.2em 0.75em;
+	border-radius: 999px;
+	background: transparent;
+	border: 1px solid rgba(var(--accent-rgb), 0.4);
+	color: var(--accent);
+	font-family: var(--mono);
+	text-transform: lowercase;
+}
+
+@media (max-width: 720px) {
+	body { font-size: 18px; }
+	h1 { font-size: 2.1em; }
+	main { padding: 1em; }
+}
+
+.sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

@@ -1,0 +1,81 @@
+---
+import SiteTitle from './SiteTitle.astro';
+import { url } from '../lib/url';
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import SocialLinks from './SocialLinks.astro';
+import DotField from './DotField.astro';
+---
+
+<DotField />
+<header>
+	<nav>
+		<a class="brand" href={url("/")}>
+			<span><SiteTitle /></span>
+		</a>
+		<div class="internal-links">
+			<HeaderLink href={url("/")}>Home</HeaderLink>
+			<HeaderLink href={url("/blog")}>Blog</HeaderLink>
+			<HeaderLink href={url("/about")}>About</HeaderLink>
+		</div>
+		<div class="social"><SocialLinks /></div>
+	</nav>
+</header>
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: rgba(11, 11, 13, 0.85);
+		backdrop-filter: blur(8px);
+		color: #fff;
+		border-bottom: 1px solid var(--line);
+	}
+	nav {
+		max-width: 1040px;
+		margin: 0 auto;
+		padding: 0 1em;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		color: #fff;
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 0.95em;
+	}
+	.brand :global(img) {
+		border-radius: 6px;
+	}
+	.internal-links {
+		display: flex;
+		gap: 0.25em;
+	}
+	.internal-links :global(a) {
+		padding: 1em 0.75em;
+		color: rgba(255, 255, 255, 0.6);
+		font-family: var(--mono);
+		font-size: 0.75em;
+		text-transform: lowercase;
+		border-bottom: 3px solid transparent;
+	}
+	.internal-links :global(a:hover) {
+		color: #fff;
+	}
+	.internal-links :global(a.active) {
+		color: #fff;
+		text-decoration: none;
+		border-bottom-color: var(--accent);
+	}
+	@media (max-width: 720px) {
+		.social,
+		.brand span {
+			display: none;
+		}
+	}
+</style>

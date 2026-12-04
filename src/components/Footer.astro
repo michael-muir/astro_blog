@@ -1,0 +1,39 @@
+---
+import { url } from '../lib/url';
+import { AUTHOR } from '../consts';
+import SocialLinks from './SocialLinks.astro';
+const today = new Date();
+---
+
+<footer>
+	<div class="inner">
+		<span>&copy; {today.getFullYear()} {AUTHOR}</span>
+		<a href={url("/rss.xml")}>RSS</a>
+		<SocialLinks />
+	</div>
+</footer>
+<style>
+	footer {
+		margin-top: 4em;
+		padding: 2.5em 1em;
+		background: var(--bg);
+		border-top: 1px solid var(--line);
+		color: rgba(255, 255, 255, 0.7);
+		font-size: 0.8em;
+	}
+	.inner {
+		max-width: 1040px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5em;
+		flex-wrap: wrap;
+	}
+	a {
+		color: rgba(255, 255, 255, 0.7);
+	}
+	a:hover {
+		color: #fff;
+	}
+</style>

@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { AUTHOR } from '../consts';
+
+type Props = Partial<CollectionEntry<'blog'>['data']> & {
+	title: string;
+	description: string;
+	readingTime?: number;
+};
+
+const { title, description, pubDate, updatedDate, heroImage, tags = [], readingTime } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image={heroImage} />
+		<style>
+			main {
+				width: 100%;
+				max-width: 100%;
+				padding: 0;
+			}
+			.hero {
+				max-width: 1040px;
+				margin: 2em auto 0;
+				padding: 0 1em;
+			}
+			.hero :global(img) {
+				display: block;
+				width: 100%;
+				border-radius: 10px;
+				border: 1px solid var(--line);
+				box-shadow: var(--box-shadow);
+			}
+			.hero :global(img.portrait) {
+				width: auto;
+				max-width: 100%;
+				height: auto;
+				max-height: 640px;
+				margin: 0 auto;
+			}
+			.prose {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 1em;
+			}
+			.title {
+				padding: 2em 0 1em;
+				text-align: center;
+			}
+			.title h1 {
+				margin-bottom: 0.3em;
+			}
+			.dek {
+				font-size: 1.1em;
+				color: rgb(var(--gray));
+				margin-bottom: 0.75em;
+			}
+			.meta {
+				font-family: var(--mono);
+				font-size: 0.7em;
+				color: rgb(var(--gray));
+			}
+			.title .tags {
+				justify-content: center;
+				margin-top: 1em;
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<article>
+				{heroImage && (
+					<div class="hero">
+						{heroImage.height > heroImage.width
+							? <Image class="portrait" height={640} src={heroImage} alt="" />
+							: <Image width={1040} height={280} src={heroImage} alt="" />}
+					</div>
+				)}
+				<div class="prose">
+					<div class="title">
+						<h1>{title}</h1>
+						{pubDate && <p class="dek">{description}</p>}
+						{pubDate && (
+							<div class="meta">
+								{AUTHOR} · <FormattedDate date={pubDate} />
+								{readingTime && <> · {readingTime} min read</>}
+								{updatedDate && <> · updated <FormattedDate date={updatedDate} /></>}
+							</div>
+						)}
+						{tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+		<div class="zoom-overlay" hidden><img alt="" /></div>
+		<style is:global>
+			.prose img { cursor: zoom-in; }
+			.zoom-overlay {
+				position: fixed; inset: 0; z-index: 1000;
+				display: flex; align-items: center; justify-content: center;
+				background: rgba(5, 5, 6, 0.88); cursor: zoom-out;
+				padding: 2vmin; animation: zoom-fade 0.18s ease-out;
+			}
+			.zoom-overlay[hidden] { display: none; }
+			.zoom-overlay img {
+				max-width: 96vw; max-height: 94vh; width: auto; height: auto;
+				border-radius: 8px; box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6);
+			}
+			@keyframes zoom-fade { from { opacity: 0; } to { opacity: 1; } }
+		</style>
+		<script>
+			const overlay = document.querySelector('.zoom-overlay') as HTMLElement;
+			const big = overlay.querySelector('img') as HTMLImageElement;
+			const close = () => { overlay.hidden = true; big.removeAttribute('src'); document.body.style.overflow = ''; };
+			document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
+				img.addEventListener('click', () => {
+					big.src = img.currentSrc || img.src;
+					big.alt = img.alt;
+					overlay.hidden = false;
+					document.body.style.overflow = 'hidden';
+				});
+			});
+			overlay.addEventListener('click', close);
+			document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) close(); });
+		</script>
+	</body>
+</html>

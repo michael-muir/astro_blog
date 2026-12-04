@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import Portrait from '../assets/portrait.jpg';
+import { SOCIAL } from '../consts';
+---
+
+<Layout title="About Me" description="Who I am and why I'm learning machine learning.">
+	<figure class="portrait">
+		<Image src={Portrait} alt="Portrait of Michael Muir" width={280} />
+	</figure>
+	<p>Hello,</p>
+	<p>
+		I have a background in computer graphics, physics and art, and I love all things tech. I am on
+		a self-guided journey into machine learning. Teaching an inanimate object like a computer to do
+		the things I am too lazy to do sounds intriguing. It will be quite the journey, but I feel I
+		need to be prepared for when our digital overlords take over once they reach the singularity.
+	</p>
+	<p>
+		Follow along as I try to wrap my head around the science of building cognition into machines.
+	</p>
+	<p>I love talking about ML, computer graphics, art, drawing, painting and cycling.</p>
+	<p>If you like what you see and want to collaborate, get in touch:</p>
+	<ul class="links">
+		<li><a href={SOCIAL.website}>michael-muir.com</a> · my portfolio website</li>
+		<li><a href={SOCIAL.linkedin}>LinkedIn</a></li>
+		<li><a href={SOCIAL.imdb}>IMDb</a> · my film credits</li>
+		<li><a href={SOCIAL.twitter}>X / Twitter</a></li>
+		<li><a href={SOCIAL.github}>GitHub</a></li>
+	</ul>
+	<p>Cheers.</p>
+</Layout>
+
+<style>
+	.portrait {
+		margin: 0 auto 2em;
+		text-align: center;
+	}
+	.portrait :global(img) {
+		width: 220px;
+		height: 220px;
+		object-fit: cover;
+		object-position: center 30%;
+		border-radius: 50%;
+		border: 2px solid var(--accent);
+		box-shadow: var(--box-shadow);
+	}
+	.links {
+		padding-left: 1.2em;
+	}
+</style>
