@@ -12,9 +12,10 @@ type Props = Partial<CollectionEntry<'blog'>['data']> & {
 	title: string;
 	description: string;
 	readingTime?: number;
+	glow?: boolean; // accent glow + dots behind the title (About page)
 };
 
-const { title, description, pubDate, updatedDate, heroImage, tags = [], readingTime, xPost, linkedinPost } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags = [], readingTime, xPost, linkedinPost, glow = false } = Astro.props;
 ---
 
 <html lang="en">
@@ -87,7 +88,8 @@ const { title, description, pubDate, updatedDate, heroImage, tags = [], readingT
 					</div>
 				)}
 				<div class="prose">
-					<div class="title">
+					<div class:list={["title", { "has-glow": glow }]}>
+						{glow && <div class="glow-bg" aria-hidden="true"><div class="hero-glow"></div><div class="hero-dots"></div></div>}
 						<h1>{title}</h1>
 						{pubDate && <p class="dek">{description}</p>}
 						{pubDate && (

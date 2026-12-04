@@ -148,3 +148,40 @@ hr {
 	white-space: nowrap;
 	border: 0;
 }
+
+/* Glow + dots used by the home hero and About page (see .glow-bg). */
+/* Soft glow and brighter dots on the right, in the cycling accent colour
+   (like the LinkedIn card). Dots line up with DotField's 28px grid. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 38% 70% at 62% 50%, rgba(var(--accent-rgb), 0.26), transparent 70%);
+}
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(var(--accent-rgb), 0.95) 2.1px, transparent 2.8px);
+  background-size: 28px 28px;
+  background-position: 0 0;
+  background-attachment: fixed;
+  -webkit-mask-image: radial-gradient(ellipse 34% 62% at 62% 50%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 34% 62% at 62% 50%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
+.glow-bg {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+	-webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+	mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.has-glow { position: relative; }
+.has-glow > :not(.glow-bg) { position: relative; z-index: 1; }
+/* On a post-style page (About), let the glow reach down behind the portrait, with the content above it. */
+.title.has-glow .glow-bg { top: -2em; bottom: -300px; }
+.title.has-glow ~ * { position: relative; z-index: 1; }
