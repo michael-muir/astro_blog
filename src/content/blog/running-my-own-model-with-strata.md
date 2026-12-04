@@ -10,7 +10,7 @@ For most of this blog, the AI models I've used have lived somewhere else: in a d
 
 ## What Is Strata?
 
-[Strata](https://stratallm.org/) is a free, open-source engine for running large open models on your own hardware. It started making the rounds this fall because of one headline: it can run **Qwen3.8-Flash-Next**, a 125-billion-parameter model, on [consumer graphics cards](https://news.lavx.hu/article/strata-runs-125b-parameter-qwen-model-on-consumer-gpus-with-one-click-install). Reports say a gaming card with 12 GB of memory can get it going, as long as the computer has plenty of system RAM to back it up.
+[Strata](https://github.com/Niko1221/Strata) is a free, open-source engine for running large open models on your own hardware. It started making the rounds this fall because of one headline: it can run **Qwen3.8-Flash-Next**, a 125-billion-parameter model, on [consumer graphics cards](https://github.com/Niko1221/Strata). Reports say a gaming card with 12 GB of memory can get it going, as long as the computer has plenty of system RAM to back it up.
 
 That sounds impossible. A model that size normally wants a rack of data-centre GPUs. So how does it fit?
 
@@ -18,13 +18,13 @@ That sounds impossible. A model that size normally wants a rack of data-centre G
 
 The trick is in how these models are built. Qwen3.8-Flash-Next is a **mixture-of-experts** model. Instead of one giant brain that fires all at once, it's more like a studio full of specialists. For each word it writes, only a few of those experts are called in; the rest sit quietly at their desks.
 
-[Strata takes advantage of that](https://aiidelist.com/blog/what-is-strata-qwen). It keeps the busiest parts of the model on the graphics card, where things are fastest, and parks the rest in system RAM and on the drive, bringing them in when they're needed. It's like a film studio keeping the hero assets on the fast storage and the background crowd on the archive server.
+[Strata takes advantage of that](https://github.com/Niko1221/Strata). It keeps the busiest parts of the model on the graphics card, where things are fastest, and parks the rest in system RAM and on the drive, bringing them in when they're needed. It's like a film studio keeping the hero assets on the fast storage and the background crowd on the archive server.
 
 A few other tricks help:
 
 - **Quantization.** The model's numbers are stored with fewer bits, a bit like saving a texture as a compressed file instead of a giant uncompressed one. Strata's "IQ3_S" version of Qwen3.8 needs about 55 GB of memory instead of hundreds.
 - **Drafting.** A quick helper guesses a few words ahead and the big model checks the guesses, which speeds things up when the guesses are good. Think of an assistant blocking out the shot so the director only has to approve it.
-- **Familiar plumbing.** Strata runs a local server that speaks the same language as the big cloud APIs, so [tools like Claude Code can talk to it](https://vdf.ai/blog/strata-local-llm/) as if it were any other model provider.
+- **Familiar plumbing.** Strata runs a local server that speaks the same language as the big cloud APIs, so [tools like Claude Code can talk to it](https://github.com/Niko1221/Strata) as if it were any other model provider.
 
 ## My Setup: Slightly Overqualified
 
