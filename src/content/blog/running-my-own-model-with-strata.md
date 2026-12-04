@@ -2,7 +2,7 @@
 title: 'My Own Model, Down the Hall: Running Qwen3.8 Locally with Strata'
 description: 'I set up Strata on a workstation on my home network to run a 125-billion-parameter open model myself. Here is how it squeezes a giant model onto graphics cards, and what it is like to have your own AI next door.'
 pubDate: '2026-12-04'
-heroImage: '../../assets/site-banner.jpg'
+heroImage: '../../assets/posts/hal-9000.jpg'
 tags: ['Local AI', 'Open Models', 'Strata', 'Hardware']
 ---
 
@@ -99,3 +99,7 @@ The most interesting finding wasn't about the model at all. Each tool call carri
 Six months ago, numbers like these would have meant renting time on someone else's data centre. Now they're coming out of a box on my local network.
 
 Learn, unlearn, relearn: five years ago I was just starting fast.ai and wondering how these things work. Today I've got a 125-billion-parameter model running down the hall. It doesn't fetch, but it does write Python.
+
+---
+
+<small>Header image: HAL 9000 from *2001: A Space Odyssey* (1968), © Warner Bros. / Metro-Goldwyn-Mayer. Used for commentary.</small>
