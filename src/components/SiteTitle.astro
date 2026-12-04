@@ -1,8 +1,13 @@
 ---
 // Visible site title: "Learn, Unlearn + Relearn" with the colour-cycling plus.
+// `stacked` puts each word on its own line (home page hero).
+const { stacked = false } = Astro.props;
 ---
-<span class="site-title">Learn, Unlearn<svg class="plus" viewBox="13 13 38 38" role="img" aria-label="plus"><rect x="13" y="26.5" width="38" height="11" rx="3.5" style="fill: rgb(var(--accent-rgb))"/><rect x="26.5" y="13" width="11" height="38" rx="3.5" style="fill: rgb(var(--accent-rgb))"/></svg>Relearn</span>
+<span class:list={["site-title", { stacked }]}>Learn,{stacked ? <br /> : " "}<span class="nowrap">Unlearn<svg class="plus" viewBox="13 13 38 38" role="img" aria-label="plus"><rect x="13" y="26.5" width="38" height="11" rx="3.5" style="fill: rgb(var(--accent-rgb))"/><rect x="26.5" y="13" width="11" height="38" rx="3.5" style="fill: rgb(var(--accent-rgb))"/></svg></span>{stacked && <br />}Relearn</span>
 <style>
 	.site-title { white-space: normal; }
 	.plus { display: inline-block; width: 0.7em; height: 0.7em; margin: 0 0.3em; vertical-align: -0.02em; }
+	.stacked { display: block; line-height: 1.05; }
+	.stacked .plus { width: 0.62em; height: 0.62em; margin-left: 0.22em; vertical-align: 0.02em; }
+	.nowrap { white-space: nowrap; }
 </style>
