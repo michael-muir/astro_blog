@@ -30,7 +30,7 @@ A few other tricks help:
 
 Strata is designed to work on a gaming PC. I am not running it on a gaming PC.
 
-I'm running it on an **HP Z8 workstation** with **two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition** cards, each with 96 GB of graphics memory and a price tag of around $20,000, plus **256 GB of RAM** and a 60-core Intel Xeon. That's about 191 GB of graphics memory in total, and roughly the cost of a nice car sitting under a desk. For a tool built to squeeze a giant model onto a 12 GB card, this is like bringing a moving truck to pick up a sandwich. To be clear, this is not a typical machine you'd have at home. It's a professional workstation, and a real powerhouse for running AI locally.
+I'm running it on an **HP Z8 workstation** with **two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition** cards with 96 GB of graphics memory and a price tag of around $20,000 each, plus **256 GB of RAM** and a 60-core Intel Xeon. That's about 191 GB of graphics memory in total, and roughly the cost of a nice car sitting under a desk. For a tool built to squeeze a giant model onto a 12 GB card, this is like bringing a moving truck to pick up a sandwich. To be clear, this is not a typical machine you'd have at home. It's a professional workstation, and a real powerhouse for running AI locally.
 
 ![Strata's Models page showing Qwen3.8-Flash-Next loaded across two RTX PRO 6000 Blackwell Max-Q cards with a 512K context](../../assets/posts/strata-models.jpg)
 
