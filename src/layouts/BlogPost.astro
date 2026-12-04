@@ -93,6 +93,7 @@ const { title, description, pubDate, updatedDate, heroImage, tags = [], readingT
 							<div class="meta">
 								{AUTHOR} · <FormattedDate date={pubDate} />
 								{readingTime && <> · {readingTime} min read</>}
+								<span class="views" hidden> · <span class="views-n"></span> views</span>
 								{updatedDate && <> · updated <FormattedDate date={updatedDate} /></>}
 							</div>
 						)}
@@ -133,6 +134,24 @@ const { title, description, pubDate, updatedDate, heroImage, tags = [], readingT
 			});
 			overlay.addEventListener('click', close);
 			document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) close(); });
+		</script>
+		<script is:inline>
+			// Page views from GoatCounter, shown next to the reading time. Stays hidden if the
+			// count is unavailable (no views yet, or public counts turned off in GoatCounter).
+			(function () {
+				var el = document.querySelector(".views");
+				if (!el) return;
+				var path = encodeURIComponent(location.pathname);
+				fetch("https://michael-muir.goatcounter.com/counter/" + path + ".json")
+					.then(function (r) { return r.ok ? r.json() : null; })
+					.then(function (d) {
+						if (!d || !d.count) return;
+						el.querySelector(".views-n").textContent = d.count;
+						if (d.count === "1") el.lastChild.textContent = " view";
+						el.hidden = false;
+					})
+					.catch(function () {});
+			})();
 		</script>
 	</body>
 </html>
