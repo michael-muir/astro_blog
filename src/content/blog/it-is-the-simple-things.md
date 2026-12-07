@@ -2,7 +2,7 @@
 title: 'It Is the Simple Things'
 description: 'A vendor sent me a proof for my CCARES and CERT safety vests, and the lettering on the back looked a little shy. AI fixed it in minutes, and that tiny win got me thinking about all the time we never count.'
 pubDate: '2026-12-07'
-heroImage: '../../assets/posts/vest-proof-after.jpg'
+heroImage: '../../assets/posts/vest-hero.jpg'
 tags: ['Everyday AI', 'Volunteering', 'Productivity']
 ---
 
@@ -14,7 +14,7 @@ Two vests, actually.
 
 When I'm not rendering pixels or arguing with radios, I volunteer with two groups that help keep my community ready for a bad day: **CCARES** and **CERT**.
 
-**CCARES** is the Culver City Amateur Radio Emergency Service (call sign K6CCR). It's a team of licensed ham radio operators who provide backup communications for the city. When a disaster knocks out phones, cell towers or the internet, radio still works, and CCARES operators can relay messages between emergency services, shelters and the people who need help. In calmer times, we train, run regular radio nets and support community events, so the skills are sharp when they're needed. (Yes, this is the hobby I keep blaming for my radio-programming weekends. It turns out it's useful too.)
+**CCARES** is the Culver City Amateur Radio Emergency Service (call sign K6CCR). It's a team of licensed ham radio operators who provide backup communications for the city. When a disaster knocks out phones, cell towers or the internet, radio still works, and CCARES operators can relay messages between emergency services, shelters and the people who need help. In calmer times, we train, run regular radio nets and support community events, so the skills are sharp when they're needed. (Yes, this is one of my hobbies that turns out it's useful as well as helpful.)
 
 **CERT** is the Community Emergency Response Team. It's a nationwide program, supported by FEMA and run locally, that trains ordinary residents in basic disaster response: fire safety, light search and rescue, disaster first aid and how to organise as a team. The idea is simple. After a big earthquake, professional responders can't be everywhere at once, so trained neighbours can look after themselves, their families and their street until help arrives.
 
@@ -24,8 +24,6 @@ When something goes wrong in the neighbourhood, it also helps if people can tell
 
 The vendor sent back a PDF proof. The logos looked great. The lettering across the back, though, was a bit timid: thin type, sitting quietly in the middle of the vest, like it was hoping nobody would ask it a question. On a vest whose whole job is to be seen from across a parking lot, I wanted the words to shout a little.
 
-![The vendor's original proof: a blue CCARES vest and a green CERT vest, with thin, small lettering across the back](../../assets/posts/vest-proof-before.jpg)
-
 ## The Old Way
 
 Not long ago, fixing this would have meant one of two things. I could open the PDF in a design tool, match the vest colour, rebuild the lettering, line it all up and export it again. That's very doable for someone who spent a career in visual effects, and it's still a chunk of an evening. Or I could write the vendor a careful email describing "bolder, bigger, a bit lower," wait for a new proof, and hope "bigger" meant the same thing to both of us.
@@ -34,9 +32,9 @@ Not long ago, fixing this would have meant one of two things. I could open the P
 
 Instead, I handed the proof to AI and described what I wanted: bold, condensed, all-caps lettering that fills the panel, centred under the logo. A few minutes later I had an updated proof I could send straight back to the vendor. No guessing, no back-and-forth. They could see exactly what I meant.
 
-![The updated proof: the same vests, with large, bold CCARES and CERT lettering across the back](../../assets/posts/vest-proof-after.jpg)
+<img src="/astro_blog/media/vest-proof-before-after.webp" width="832" height="1178" alt="The vendor's proof fading between before and after: blue CCARES and green CERT vests, first with thin, small lettering across the back, then with large, bold lettering" />
 
-Same vests, same logos, same layout. Just lettering that you can read from the other side of the street. (Click either image to see it bigger.)
+Before and after, side by side in time. Same vests, same logos, same layout. Just lettering that you can read from the other side of the street. (Click the image to see it bigger.)
 
 ## The Time You Never Count
 
