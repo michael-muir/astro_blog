@@ -22,6 +22,8 @@ The two fit together nicely. CERT gives you the hands-on skills, and CCARES make
 
 When something goes wrong in the neighbourhood, it also helps if people can tell at a glance who you are and why you're walking toward the problem instead of away from it. So I ordered a high-visibility safety vest for each group.
 
+Yes, the proof says 2XL. No, that's not my size. That's my size *plus* a rain jacket, a fleece and whatever else a 3 a.m. callout in the cold demands. Emergencies don't check the weather forecast, so I ordered for the onion version of me: layers all the way down.
+
 The vendor sent back a PDF proof. The logos looked great. The lettering across the back, though, was a bit timid: thin type, sitting quietly in the middle of the vest, like it was hoping nobody would ask it a question. On a vest whose whole job is to be seen from across a parking lot, I wanted the words to shout a little.
 
 ## The Old Way
