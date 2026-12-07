@@ -49,3 +49,10 @@ Learn, unlearn, relearn. I've spent years thinking AI was most useful for the bi
 It is the simple things.
 
 Now if you'll excuse me, I have a vest to wear. You won't be able to miss me.
+
+---
+
+**Want to get involved?**
+
+- **CCARES:** [Culver City Fire Department: Get Involved](https://www.culvercityfd.gov/Emergency-Preparedness/Get-Involved)
+- **CERT:** [Culver City CERT](https://www.culvercity.gov/City-Hall/Jobs/CERT-Community-Emergency-Response-Team) and [FEMA's national CERT program](https://www.fema.gov/cert)
