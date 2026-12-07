@@ -48,6 +48,6 @@ I'll be honest: that felt incredible. A problem the community had been chipping 
 
 ## Paying It Forward
 
-The driver has been submitted to the [CHIRP repository](https://github.com/kk7ds/chirp), and I'm hoping it'll be adopted so every RT-950 Pro owner can copy and paste their channels like everyone else.
+I've contributed the driver to the RT-950 Pro thread, in the hope that some or all of it will make its way into the final CHIRP driver, so every RT-950 Pro owner can copy and paste their channels like everyone else.
 
 So if you own one of these radios, your weekend just freed up. Use it wisely. Go talk to a stranger across the planet. 73!
