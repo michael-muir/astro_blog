@@ -18,6 +18,7 @@
 	--box-shadow: 0 0 0 1px var(--line), 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 body {
+	position: relative; /* DotField's page-sized clip */
 	font-family: var(--font-atkinson);
 	margin: 0;
 	background: var(--bg);
